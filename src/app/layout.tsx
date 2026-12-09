@@ -1,10 +1,16 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
+const title = '현승범 | 프론트엔드 개발자 이력서';
+const description =
+  '44Labs에서 골프 회원권 거래 플랫폼 그린판다의 어드민, 공식 사이트, 웹을 만드는 프론트엔드 개발자 현승범의 이력서입니다.';
+
 export const metadata: Metadata = {
-  title: 'seungbeom-resume',
-  description: '문제를 해결하며 성장을 즐기는 개발자, 현승범의 이력서입니다.',
+  title,
+  description,
   openGraph: {
+    title,
+    description,
     images: [
       {
         url: '/og-image.png',
@@ -21,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="kr">
+    <html lang="ko">
       <body>{children}</body>
     </html>
   );

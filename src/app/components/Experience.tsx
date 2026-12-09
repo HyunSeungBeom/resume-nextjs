@@ -3,12 +3,14 @@
 import { useEffect, useState } from 'react';
 import Payload from '@/payload';
 import { Title, Badge, Divider } from './base';
+import { PeriodHeading, Position } from './Position';
 import { calculateTotalExperience } from '@/util';
 
 export const Experience = () => {
   const { list } = Payload.experience;
   const [totalExperience, setTotalExperience] = useState<string>('');
 
+  // 재직 중인 경력은 이번 달까지 세므로, 빌드한 날이 아니라 보는 날 기준으로 브라우저에서 계산한다.
   useEffect(() => {
     const experience = calculateTotalExperience(list);
     setTotalExperience(experience);
@@ -24,10 +26,10 @@ export const Experience = () => {
         const last = list.length - 1;
         return (
           <div key={index} className="mt-5">
-            <CompanyInfo
+            <PeriodHeading
               startedAt={item.startedAt}
               endedAt={item.endedAt}
-              company={item.company}
+              name={item.company}
             />
             <div className="flex flex-col">
               {item.positions.map((position, positionIndex) => (
@@ -45,96 +47,6 @@ export const Experience = () => {
           </div>
         );
       })}
-    </div>
-  );
-};
-
-const CompanyInfo = ({
-  startedAt,
-  endedAt,
-  company,
-}: {
-  startedAt: string;
-  endedAt: string;
-  company: string;
-}) => (
-  <div className="flex flex-col items-start text-start md:pl-[100px] md:flex-row md:text-left">
-    <span className="mr-3 text-[24px] text-gray-500 font-semibold">
-      {startedAt} ~ {endedAt}
-    </span>
-    <span className="font-semibold text-[24px]">{company}</span>
-  </div>
-);
-
-const Position = ({
-  startedAt,
-  endedAt,
-  title,
-  descriptions,
-  skillKeywords,
-}: {
-  startedAt: string;
-  endedAt: string;
-  title: string;
-  descriptions: (string | { main: string; sub: string[] })[];
-  skillKeywords: string[];
-}) => (
-  <>
-    <div className="flex flex-col my-3 md:flex-row items-start text-center md:pl-[165px]">
-      <span className="mr-3 text-gray-500 text-[16px] font-semibold ">
-        {startedAt} ~ {endedAt}
-      </span>
-      <span className="flex text-[16px] text-gray-400 font-semibold items-center italic">
-        {title}
-      </span>
-    </div>
-    <Descriptions descriptions={descriptions} />
-    <Skills skillKeywords={skillKeywords} />
-  </>
-);
-
-const Descriptions = ({
-  descriptions,
-}: {
-  descriptions: (string | { main: string; sub: string[] })[];
-}) => (
-  <div className="flex flex-col gap-y-3">
-    {descriptions.map((description, index) => (
-      <div key={index} className="md:ml-[300px] text-[16px]">
-        {typeof description === 'string' ? (
-          <li>{description}</li>
-        ) : (
-          <div>
-            <li>{description.main}</li>
-            <div className="flex flex-col gap-y-3 mt-3">
-              {description.sub.map((subItem, subIndex) => (
-                <li
-                  key={subIndex}
-                  className="px-8 "
-                  style={{ listStyleType: 'circle' }}
-                >
-                  {subItem}
-                </li>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    ))}
-  </div>
-);
-
-const Skills = ({ skillKeywords }: { skillKeywords: string[] }) => {
-  return (
-    <div className="flex flex-wrap mt-3 md:pl-[320px]">
-      {skillKeywords.map((skill, index) => (
-        <span
-          key={index}
-          className="flex h-[20px] text-center items-center justify-center bg-gray-500 text-white rounded-md px-1.5 py-1 text-xs font-bold mr-2 mb-2"
-        >
-          {skill}
-        </span>
-      ))}
     </div>
   );
 };

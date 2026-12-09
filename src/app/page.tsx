@@ -4,6 +4,7 @@ import { Info } from './components/Info';
 import { Introduce } from './components/Introduce';
 import { Skill } from './components/Skill';
 import { Experience } from './components/Experience';
+import { Project } from './components/Project';
 import { Education } from './components/Education';
 import { Etc } from './components/Etc';
 import { Certification } from './components/Certification';
@@ -16,6 +17,7 @@ export default function Page() {
         <Introduce />
         <Skill />
         <Experience />
+        <Project />
         <Education />
         <Etc />
         <Certification />
