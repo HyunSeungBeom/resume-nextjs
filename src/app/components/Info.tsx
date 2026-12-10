@@ -28,7 +28,7 @@ export const Info = () => {
         />
         <CustomIconText
           icon={<FaGithub />}
-          text={`Github 링크`}
+          text={`GitHub 링크`}
           href={`https://github.com/${githubNick}`}
         />
         <CustomIconText
